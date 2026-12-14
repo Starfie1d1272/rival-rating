@@ -1,6 +1,6 @@
 {
   "name": "@rivalhub/prism",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "PRISM 2.0 seven-axis CS2 player profiles with frozen NJU and PRO references",
   "license": "MIT",
   "type": "module",
