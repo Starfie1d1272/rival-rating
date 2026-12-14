@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRISM 2.0 player facts",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maps": {
+      "$ref": "#/$defs/count"
+    },
+    "rounds": {
+      "$ref": "#/$defs/count"
+    },
+    "tRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "kills": {
+      "$ref": "#/$defs/count"
+    },
+    "deaths": {
+      "$ref": "#/$defs/count"
+    },
+    "damage": {
+      "$ref": "#/$defs/count"
+    },
+    "heDamage": {
+      "$ref": "#/$defs/count"
+    },
+    "fireDamage": {
+      "$ref": "#/$defs/count"
+    },
+    "gunKills": {
+      "$ref": "#/$defs/count"
+    },
+    "gunDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "gunKillRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "gunMultiRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "gunTripleRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "tEarly": {
+      "$ref": "#/$defs/count"
+    },
+    "tFirstKills": {
+      "$ref": "#/$defs/count"
+    },
+    "tFirstDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "tTradedFirstDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "tTradedDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "tradeKills": {
+      "$ref": "#/$defs/count"
+    },
+    "tradedDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "firstKills": {
+      "$ref": "#/$defs/count"
+    },
+    "firstDeaths": {
+      "$ref": "#/$defs/count"
+    },
+    "firstKillWins": {
+      "$ref": "#/$defs/count"
+    },
+    "lastAliveRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "plantRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "aliveAtPlant": {
+      "$ref": "#/$defs/count"
+    },
+    "clutch1": {
+      "$ref": "#/$defs/count"
+    },
+    "clutch2": {
+      "$ref": "#/$defs/count"
+    },
+    "clutch3": {
+      "$ref": "#/$defs/count"
+    },
+    "clutch4": {
+      "$ref": "#/$defs/count"
+    },
+    "clutch5": {
+      "$ref": "#/$defs/count"
+    },
+    "clutchWins": {
+      "$ref": "#/$defs/count"
+    },
+    "sniperKills": {
+      "$ref": "#/$defs/count"
+    },
+    "sniperFirstKills": {
+      "$ref": "#/$defs/count"
+    },
+    "sniperMultiRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "sniperKillRounds": {
+      "$ref": "#/$defs/count"
+    },
+    "smokesThrown": {
+      "$ref": "#/$defs/count"
+    },
+    "flashesThrown": {
+      "$ref": "#/$defs/count"
+    },
+    "enemyBlindSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "flashAssists": {
+      "$ref": "#/$defs/count"
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/count"
+      },
+      "propertyNames": {
+        "pattern": "^(ct|t)/(pistol|eco|semi|force|full)/(pistol|eco|semi|force|full)$"
+      }
+    },
+    "zip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maps": {
+          "$ref": "#/$defs/count"
+        },
+        "rounds": {
+          "$ref": "#/$defs/count"
+        },
+        "tRounds": {
+          "$ref": "#/$defs/count"
+        },
+        "gunDamage": {
+          "$ref": "#/$defs/count"
+        },
+        "gunDamageTaken": {
+          "$ref": "#/$defs/count"
+        },
+        "tEarlyContacts": {
+          "$ref": "#/$defs/count"
+        },
+        "responses": {
+          "$ref": "#/$defs/count"
+        },
+        "contactSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "contactRounds": {
+          "$ref": "#/$defs/count"
+        },
+        "lateDamageRounds": {
+          "$ref": "#/$defs/count"
+        },
+        "sniperHeldRounds": {
+          "$ref": "#/$defs/count"
+        },
+        "effectiveFlashes": {
+          "$ref": "#/$defs/count"
+        },
+        "flashesThrown": {
+          "$ref": "#/$defs/count"
+        }
+      },
+      "required": [
+        "maps",
+        "rounds",
+        "tRounds",
+        "gunDamage",
+        "gunDamageTaken",
+        "tEarlyContacts",
+        "responses",
+        "contactSeconds",
+        "contactRounds",
+        "lateDamageRounds",
+        "sniperHeldRounds",
+        "effectiveFlashes",
+        "flashesThrown"
+      ]
+    }
+  },
+  "required": ["maps", "rounds"],
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

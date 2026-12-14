@@ -1,0 +1,22 @@
+{
+  "name": "@rivalhub/prism",
+  "version": "0.1.0",
+  "description": "PRISM 2.0 seven-axis CS2 player profiles with frozen NJU and PRO references",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./spec/*": "./spec/*"
+  },
+  "files": ["dist", "spec"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
+  "publishConfig": { "access": "public" }
+}

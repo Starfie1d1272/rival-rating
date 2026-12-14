@@ -1,0 +1,11 @@
+{
+  "version": "prism-2.0",
+  "defaultReference": "NJU",
+  "keyScale": 100000000,
+  "minimumReferenceRounds": 100,
+  "openingPriorWins": 10,
+  "openingPriorAttempts": 20,
+  "clutchPriorAttempts": 10,
+  "snipingCapMultiplier": 1000,
+  "snipingRoundFloor": 100
+}
