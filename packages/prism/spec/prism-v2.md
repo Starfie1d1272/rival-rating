@@ -2,7 +2,7 @@
 
 **冻结日期 2026-12-14 · 版本 `prism-2.0` · 状态：公式、展示和双池参照已冻结。**
 
-本文件是七维实现和验收的唯一规范。附录保留研究依据，候选方案仅用于对照。冻结不改变现有 RR 与 PRISM v1。独立包 `@rivalhub/prism` 的实现、盲测和发布另行交付。
+本文件是七维实现和验收的唯一规范。附录保留研究依据，候选方案仅用于对照。冻结不改变现有 RR 与 PRISM v1。独立包 [`@rivalhub/prism`](../README.md) 提供参考实现。盲测和发布另行交付。
 
 ## 1. 计分总表
 
@@ -145,6 +145,38 @@ $$
 | 有 ZIP 时加经济快照持狙回合率 | 6.48% / 10.15% | 有 ZIP 时加有效闪比例 | 36.73% / 39.32% |
 
 有效闪定义为至少令一名敌人致盲 1 秒的闪光弹占全部投闪的比例。同回合同投手按 grenades.grenadeId 和 blinds.flashId 关联，一颗只算一次。共记录 61,137 颗闪，另有 31 个达到时长但无法关联投掷记录的致盲事件键，排除这些键。此阈值用于解释单颗效果，不代表战术成功。最终分与有效闪比例的同样本秩相关为 .345 / .346，纯投掷为 .130 / .077。
+
+## 5. 跨语言契约
+
+[输入 Schema](facts.schema.json) 和 [输出 Schema](result.schema.json) 采用 JSON Schema Draft 2020-12。[模型常数](prism-2.0/model.json) 与第二节的两份参照表共同定义本版本。[合成样例](example.json) 包含一份部分 ZIP 覆盖的输入及切换两套参照后的完整输出。实现无需读取 TypeScript、RR 指标或其他选手数据。
+
+### 输入与合并
+
+一份输入对应一位选手在一组互不重叠地图上的原始合计。上游负责身份、去重及第三节的事件截断。除秒数外，所有值均为非负安全整数。唯一必填字段为地图数 `maps` 与观察回合数 `rounds`。有回合时地图数在 1 与回合数之间。`tRounds` 是其中的 T 回合数。未知字段值省略，已确认没有发生的事件填 0。不能把未知记成 0，也不能传入已除过分母的均值。
+
+| 事实字段 | 计数含义 |
+|---|---|
+| `kills, deaths, damage` | 箱分敌对击杀、死亡和总伤害 |
+| `heDamage, fireDamage` | 手雷和燃烧伤害，同时用于估算枪伤与道具评分 |
+| `gunKills, gunDeaths, gunKillRounds, gunMultiRounds, gunTripleRounds` | 判定前含判定时刻的枪杀、被枪杀以及至少 1、2、3 次枪杀的回合 |
+| `economy` | 第三节条件键到本人观察回合数的稀疏直方图，未列键计 0。合计必须为 R，若同时提供 T 回合数须与 t/ 前缀合计相同 |
+| `tEarly, tFirstKills, tFirstDeaths, tTradedFirstDeaths, tTradedDeaths` | 仅 T，队内前二参与、首杀、首死、被补首死、全部被补死亡 |
+| `tradeKills, tradedDeaths` | 全部补枪击杀、被补死亡 |
+| `firstKills, firstDeaths, firstKillWins` | 双方阵营合并的首杀、首死、本人首杀且己方获胜的回合 |
+| `lastAliveRounds, plantRounds, aliveAtPlant` | 最后存活、成功下包、下包时存活的回合 |
+| `clutch1` 至 `clutch5`、`clutchWins` | 各档尝试次数、合计获胜次数 |
+| `sniperKills, sniperFirstKills, sniperMultiRounds, sniperKillRounds` | 狙杀、狙击首杀、至少两次狙杀、至少一次狙杀的回合数。最后一项仅展示 |
+| `smokesThrown, flashesThrown, enemyBlindSeconds, flashAssists` | 烟和闪的投掷次数、敌人致盲总秒数、闪助次数 |
+
+只合并有观察回合的记录。逐项相加，任一记录缺少某个核心字段，合计就省略该字段。经济直方图整体缺失同理，存在时逐键相加。空集合返回地图与回合均为 0。只有参考池的准入使用 100 回合门槛。
+
+`zip` 为可选的完整子对象，仅合并存在的子对象。其 `maps, rounds, tRounds` 只统计覆盖部分，无覆盖时省略整个对象。按第四节累计 `gunDamage, gunDamageTaken`（精确枪伤与承伤）、`tEarlyContacts`（T 前二枪伤交互回合）、`responses`（还击次数）、`contactSeconds, contactRounds`（首次交互耗时之和及有交互回合）、`lateDamageRounds, sniperHeldRounds`（后期枪伤、持狙回合）、`effectiveFlashes, flashesThrown`（有效闪和全部投闪）。覆盖量不得超过总体，分子为回合子集时不得超过对应回合数。有效闪数不得超过该子对象的投闪数。
+
+### 数值和结果
+
+按 IEEE 754 binary64 运算。经济条件按键的 ASCII 升序依次累加「本人条件回合数 × 池内条件总量 ÷ 池内条件选手回合数」，从本人总量扣除累加结果，除以 R 后加回池均值。残局按 1 到 5 的顺序累加「个人该档尝试 × 池该档胜场 ÷ 池该档尝试」。跨语言核对时查表键须完全一致，样例浮点值允许绝对误差 1e-10。展示取整不进入结果。
+
+`scores` 使用第一节的七个键。`signals` 为同一顺序的查表前数值数组，单项不可用时该位置为 null。`details` 对应第四节常驻项，比例为 0 到 1，按 24 或 100 回合换算的字段名带相应后缀。`closing.excess` 为实际减预期的原始胜场差，平滑值仅见于计分输入。`zip` 无覆盖返回 null。JSON 对象键顺序不决定展示顺序。`smallSample` 仅在 0 < R < 100 时为真。
 
 ## 附录 A　生产证据与研究范围
 

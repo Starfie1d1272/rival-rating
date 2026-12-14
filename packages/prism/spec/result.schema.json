@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRISM 2.0 player profile",
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "score": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "metric": {
+      "type": ["number", "null"]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "prism-2.0"
+    },
+    "reference": {
+      "enum": ["NJU", "PRO"]
+    },
+    "maps": {
+      "$ref": "#/$defs/count"
+    },
+    "rounds": {
+      "$ref": "#/$defs/count"
+    },
+    "smallSample": {
+      "type": "boolean"
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "firepower": {
+          "$ref": "#/$defs/score"
+        },
+        "entrying": {
+          "$ref": "#/$defs/score"
+        },
+        "trading": {
+          "$ref": "#/$defs/score"
+        },
+        "opening": {
+          "$ref": "#/$defs/score"
+        },
+        "closing": {
+          "$ref": "#/$defs/score"
+        },
+        "sniping": {
+          "$ref": "#/$defs/score"
+        },
+        "utility": {
+          "$ref": "#/$defs/score"
+        }
+      },
+      "required": ["firepower", "entrying", "trading", "opening", "closing", "sniping", "utility"]
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "firepower": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "entrying": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "trading": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "opening": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "closing": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "sniping": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        },
+        "utility": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
+        }
+      },
+      "required": ["firepower", "entrying", "trading", "opening", "closing", "sniping", "utility"]
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "firepower": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gunKpr": {
+              "$ref": "#/$defs/metric"
+            },
+            "estimatedGunAdr": {
+              "$ref": "#/$defs/metric"
+            },
+            "killRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "multiRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "netKillsPer24": {
+              "$ref": "#/$defs/metric"
+            },
+            "tripleRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "gunKpr",
+            "estimatedGunAdr",
+            "killRate",
+            "multiRate",
+            "netKillsPer24",
+            "tripleRate"
+          ]
+        },
+        "entrying": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "earlyRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "openingExchangeRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "otherTradedRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "tradedFirstDeathRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "earlyRate",
+            "openingExchangeRate",
+            "otherTradedRate",
+            "tradedFirstDeathRate"
+          ]
+        },
+        "trading": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "killsPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "killShare": {
+              "$ref": "#/$defs/metric"
+            },
+            "tradedPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "tradedShare": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": ["killsPerRound", "killShare", "tradedPerRound", "tradedShare"]
+        },
+        "opening": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "attemptRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "successRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "firstKillsPer24": {
+              "$ref": "#/$defs/metric"
+            },
+            "roundWinRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": ["attemptRate", "successRate", "firstKillsPer24", "roundWinRate"]
+        },
+        "closing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lastAliveRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "aliveAtPlantRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "winsPer24": {
+              "$ref": "#/$defs/metric"
+            },
+            "attempts": {
+              "$ref": "#/$defs/metric"
+            },
+            "expectedWins": {
+              "$ref": "#/$defs/metric"
+            },
+            "excess": {
+              "$ref": "#/$defs/metric"
+            },
+            "wins": {
+              "$ref": "#/$defs/metric"
+            },
+            "attemptRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "lastAliveRate",
+            "aliveAtPlantRate",
+            "winsPer24",
+            "attempts",
+            "expectedWins",
+            "excess",
+            "wins",
+            "attemptRate"
+          ]
+        },
+        "sniping": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "killsPer24": {
+              "$ref": "#/$defs/metric"
+            },
+            "killShare": {
+              "$ref": "#/$defs/metric"
+            },
+            "firstKillsPer24": {
+              "$ref": "#/$defs/metric"
+            },
+            "killRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "multiRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": ["killsPer24", "killShare", "firstKillsPer24", "killRate", "multiRate"]
+        },
+        "utility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "smokesPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "flashesPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "damagePerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "blindSecondsPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "flashAssistsPer100": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "smokesPerRound",
+            "flashesPerRound",
+            "damagePerRound",
+            "blindSecondsPerRound",
+            "flashAssistsPer100"
+          ]
+        }
+      },
+      "required": ["firepower", "entrying", "trading", "opening", "closing", "sniping", "utility"]
+    },
+    "zip": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maps": {
+              "$ref": "#/$defs/count"
+            },
+            "rounds": {
+              "$ref": "#/$defs/count"
+            },
+            "tRounds": {
+              "$ref": "#/$defs/count"
+            },
+            "gunAdr": {
+              "$ref": "#/$defs/metric"
+            },
+            "netGunAdr": {
+              "$ref": "#/$defs/metric"
+            },
+            "tEarlyContactRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "responsesPerRound": {
+              "$ref": "#/$defs/metric"
+            },
+            "meanContactSeconds": {
+              "$ref": "#/$defs/metric"
+            },
+            "lateDamageRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "sniperHeldRate": {
+              "$ref": "#/$defs/metric"
+            },
+            "effectiveFlashRate": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "maps",
+            "rounds",
+            "tRounds",
+            "gunAdr",
+            "netGunAdr",
+            "tEarlyContactRate",
+            "responsesPerRound",
+            "meanContactSeconds",
+            "lateDamageRate",
+            "sniperHeldRate",
+            "effectiveFlashRate"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "reference",
+    "maps",
+    "rounds",
+    "smallSample",
+    "scores",
+    "signals",
+    "details",
+    "zip"
+  ]
+}

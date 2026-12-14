@@ -1,6 +1,6 @@
 # rival-rating
 
-> **RR** 透明六账户评分 + **PRISM** 八维风格画像。
+> [`@rivalhub/rival-rating`](./package.json) 提供 RR 六账户评分和原八维画像。独立包 [`@rivalhub/prism`](packages/prism/README.md) 提供 PRISM 2.0 七维画像。
 > 一个无框架依赖、无副作用的 CS2 选手评分计算库。
 
 [![version](https://img.shields.io/badge/version-0.3.0-orange)](./package.json)
@@ -108,7 +108,7 @@ rival-rating
 
 PRISM 是 cohort 风格画像，不是 RR 主评分。
 
-[PRISM 2.0 七维评分规范](docs/prism-v2.md)已冻结公式、展示规则与 [NJU](docs/prism-2.0/nju.json)、[PRO](docs/prism-2.0/pro.json) 两套参照参数。现行八维实现保持不变。
+[PRISM 2.0 七维评分规范](packages/prism/spec/prism-v2.md)已冻结公式、展示规则与 [NJU](packages/prism/spec/prism-2.0/nju.json)、[PRO](packages/prism/spec/prism-2.0/pro.json) 两套参照参数。现行八维实现保持不变。
 
 ## 开发
 

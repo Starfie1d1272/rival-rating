@@ -1,0 +1,261 @@
+{
+  "facts": {
+    "maps": 5,
+    "rounds": 108,
+    "tRounds": 55,
+    "kills": 75,
+    "deaths": 68,
+    "damage": 8640,
+    "heDamage": 242,
+    "fireDamage": 160,
+    "gunKills": 71,
+    "gunDeaths": 63,
+    "gunKillRounds": 52,
+    "gunMultiRounds": 14,
+    "gunTripleRounds": 4,
+    "tEarly": 25,
+    "tFirstKills": 6,
+    "tFirstDeaths": 7,
+    "tTradedFirstDeaths": 2,
+    "tTradedDeaths": 8,
+    "tradeKills": 15,
+    "tradedDeaths": 14,
+    "firstKills": 13,
+    "firstDeaths": 11,
+    "firstKillWins": 10,
+    "lastAliveRounds": 17,
+    "plantRounds": 42,
+    "aliveAtPlant": 27,
+    "clutch1": 2,
+    "clutch2": 3,
+    "clutch3": 1,
+    "clutch4": 2,
+    "clutch5": 0,
+    "clutchWins": 2,
+    "sniperKills": 3,
+    "sniperFirstKills": 1,
+    "sniperMultiRounds": 1,
+    "sniperKillRounds": 2,
+    "smokesThrown": 61,
+    "flashesThrown": 53,
+    "enemyBlindSeconds": 119.25,
+    "flashAssists": 3,
+    "economy": {
+      "ct/full/full": 37,
+      "ct/pistol/pistol": 5,
+      "ct/eco/full": 11,
+      "t/full/full": 40,
+      "t/full/eco": 10,
+      "t/pistol/pistol": 5
+    },
+    "zip": {
+      "maps": 2,
+      "rounds": 40,
+      "tRounds": 19,
+      "gunDamage": 3120,
+      "gunDamageTaken": 2900,
+      "tEarlyContacts": 8,
+      "responses": 9,
+      "contactSeconds": 1480,
+      "contactRounds": 32,
+      "lateDamageRounds": 10,
+      "sniperHeldRounds": 3,
+      "effectiveFlashes": 7,
+      "flashesThrown": 19
+    }
+  },
+  "expected": {
+    "NJU": {
+      "version": "prism-2.0",
+      "reference": "NJU",
+      "maps": 5,
+      "rounds": 108,
+      "smallSample": false,
+      "scores": {
+        "firepower": 56.21621621621622,
+        "entrying": 71.35135135135135,
+        "trading": 32.432432432432435,
+        "opening": 74.5945945945946,
+        "closing": 65.4054054054054,
+        "sniping": 27.77777777777778,
+        "utility": 61.62162162162162
+      },
+      "signals": {
+        "firepower": [76.79306459096112, 0.6651376162008497],
+        "entrying": [0.45454545454545453, 0.14545454545454545, 0.10909090909090909],
+        "trading": [0.1388888888888889, 0.2],
+        "opening": [0.2222222222222222, 0.5227272727272727],
+        "closing": [
+          0.1574074074074074, 0.6428571428571429, 0.07407407407407407, 0.4444444444444444,
+          0.0018165533744710638
+        ],
+        "sniping": [0.027777777777777776, 0.009259259259259259, 0.009259259259259259],
+        "utility": [
+          0.5648148148148148, 0.49074074074074076, 3.7222222222222223, 1.1041666666666667,
+          0.027777777777777776
+        ]
+      },
+      "details": {
+        "firepower": {
+          "gunKpr": 0.6574074074074074,
+          "estimatedGunAdr": 76.27777777777777,
+          "killRate": 0.48148148148148145,
+          "multiRate": 0.12962962962962962,
+          "netKillsPer24": 1.7777777777777777,
+          "tripleRate": 0.037037037037037035
+        },
+        "entrying": {
+          "earlyRate": 0.45454545454545453,
+          "openingExchangeRate": 0.14545454545454545,
+          "otherTradedRate": 0.10909090909090909,
+          "tradedFirstDeathRate": 0.2857142857142857
+        },
+        "trading": {
+          "killsPerRound": 0.1388888888888889,
+          "killShare": 0.2,
+          "tradedPerRound": 0.12962962962962962,
+          "tradedShare": 0.20588235294117646
+        },
+        "opening": {
+          "attemptRate": 0.2222222222222222,
+          "successRate": 0.5416666666666666,
+          "firstKillsPer24": 2.888888888888889,
+          "roundWinRate": 0.7692307692307693
+        },
+        "closing": {
+          "lastAliveRate": 0.1574074074074074,
+          "aliveAtPlantRate": 0.6428571428571429,
+          "winsPer24": 0.4444444444444444,
+          "attempts": 8,
+          "expectedWins": 1.9673020392595209,
+          "excess": 0.03269796074047915,
+          "wins": 2,
+          "attemptRate": 0.07407407407407407
+        },
+        "sniping": {
+          "killsPer24": 0.6666666666666666,
+          "killShare": 0.04,
+          "firstKillsPer24": 0.2222222222222222,
+          "killRate": 0.018518518518518517,
+          "multiRate": 0.009259259259259259
+        },
+        "utility": {
+          "smokesPerRound": 0.5648148148148148,
+          "flashesPerRound": 0.49074074074074076,
+          "damagePerRound": 3.7222222222222223,
+          "blindSecondsPerRound": 1.1041666666666667,
+          "flashAssistsPer100": 2.7777777777777777
+        }
+      },
+      "zip": {
+        "maps": 2,
+        "rounds": 40,
+        "tRounds": 19,
+        "gunAdr": 78,
+        "netGunAdr": 5.5,
+        "tEarlyContactRate": 0.42105263157894735,
+        "responsesPerRound": 0.225,
+        "meanContactSeconds": 46.25,
+        "lateDamageRate": 0.25,
+        "sniperHeldRate": 0.075,
+        "effectiveFlashRate": 0.3684210526315789
+      }
+    },
+    "PRO": {
+      "version": "prism-2.0",
+      "reference": "PRO",
+      "maps": 5,
+      "rounds": 108,
+      "smallSample": false,
+      "scores": {
+        "firepower": 80.4,
+        "entrying": 68.4,
+        "trading": 47.6,
+        "opening": 78.8,
+        "closing": 86.4,
+        "sniping": 27.77777777777778,
+        "utility": 26.4
+      },
+      "signals": {
+        "firepower": [76.79437516630493, 0.6648681635116791],
+        "entrying": [0.45454545454545453, 0.14545454545454545, 0.10909090909090909],
+        "trading": [0.1388888888888889, 0.2],
+        "opening": [0.2222222222222222, 0.5227272727272727],
+        "closing": [
+          0.1574074074074074, 0.6428571428571429, 0.07407407407407407, 0.4444444444444444,
+          0.007056232309171196
+        ],
+        "sniping": [0.027777777777777776, 0.009259259259259259, 0.009259259259259259],
+        "utility": [
+          0.5648148148148148, 0.49074074074074076, 3.7222222222222223, 1.1041666666666667,
+          0.027777777777777776
+        ]
+      },
+      "details": {
+        "firepower": {
+          "gunKpr": 0.6574074074074074,
+          "estimatedGunAdr": 76.27777777777777,
+          "killRate": 0.48148148148148145,
+          "multiRate": 0.12962962962962962,
+          "netKillsPer24": 1.7777777777777777,
+          "tripleRate": 0.037037037037037035
+        },
+        "entrying": {
+          "earlyRate": 0.45454545454545453,
+          "openingExchangeRate": 0.14545454545454545,
+          "otherTradedRate": 0.10909090909090909,
+          "tradedFirstDeathRate": 0.2857142857142857
+        },
+        "trading": {
+          "killsPerRound": 0.1388888888888889,
+          "killShare": 0.2,
+          "tradedPerRound": 0.12962962962962962,
+          "tradedShare": 0.20588235294117646
+        },
+        "opening": {
+          "attemptRate": 0.2222222222222222,
+          "successRate": 0.5416666666666666,
+          "firstKillsPer24": 2.888888888888889,
+          "roundWinRate": 0.7692307692307693
+        },
+        "closing": {
+          "lastAliveRate": 0.1574074074074074,
+          "aliveAtPlantRate": 0.6428571428571429,
+          "winsPer24": 0.4444444444444444,
+          "attempts": 8,
+          "expectedWins": 1.8729878184349185,
+          "excess": 0.12701218156508154,
+          "wins": 2,
+          "attemptRate": 0.07407407407407407
+        },
+        "sniping": {
+          "killsPer24": 0.6666666666666666,
+          "killShare": 0.04,
+          "firstKillsPer24": 0.2222222222222222,
+          "killRate": 0.018518518518518517,
+          "multiRate": 0.009259259259259259
+        },
+        "utility": {
+          "smokesPerRound": 0.5648148148148148,
+          "flashesPerRound": 0.49074074074074076,
+          "damagePerRound": 3.7222222222222223,
+          "blindSecondsPerRound": 1.1041666666666667,
+          "flashAssistsPer100": 2.7777777777777777
+        }
+      },
+      "zip": {
+        "maps": 2,
+        "rounds": 40,
+        "tRounds": 19,
+        "gunAdr": 78,
+        "netGunAdr": 5.5,
+        "tEarlyContactRate": 0.42105263157894735,
+        "responsesPerRound": 0.225,
+        "meanContactSeconds": 46.25,
+        "lateDamageRate": 0.25,
+        "sniperHeldRate": 0.075,
+        "effectiveFlashRate": 0.3684210526315789
+      }
+    }
+  }
+}

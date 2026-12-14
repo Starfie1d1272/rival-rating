@@ -210,6 +210,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vite@7.3.8(yaml@2.9.1))
 
+  packages/prism: {}
+
 packages:
 
   '@biomejs/biome@2.6.10':
