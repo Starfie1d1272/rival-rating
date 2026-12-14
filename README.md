@@ -108,7 +108,7 @@ rival-rating
 
 PRISM 是 cohort 风格画像，不是 RR 主评分。
 
-下一版的[火力公式与决策依据](docs/prism-v2-firepower.md)记录了双池验证和展示口径。
+[PRISM v2 五维决策](docs/prism-v2.md)记录了生产数据核验、双池验证和展示口径，另见[火力推导](docs/prism-v2-firepower.md)。
 
 ## 开发
 
