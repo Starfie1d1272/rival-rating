@@ -108,7 +108,7 @@ rival-rating
 
 PRISM 是 cohort 风格画像，不是 RR 主评分。
 
-[PRISM v2 七维决策](docs/prism-v2.md)记录了生产数据核验、双池验证和展示口径，另见[火力推导](docs/prism-v2-firepower.md)。
+[PRISM 2.0 七维评分规范](docs/prism-v2.md)已冻结公式、展示规则与 [NJU](docs/prism-2.0/nju.json)、[PRO](docs/prism-2.0/pro.json) 两套参照参数。现行八维实现保持不变。
 
 ## 开发
 
