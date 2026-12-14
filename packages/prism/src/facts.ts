@@ -3,9 +3,15 @@ import schema from '../spec/facts.schema.json' with { type: 'json' };
 type Economy = 'pistol' | 'eco' | 'semi' | 'force' | 'full';
 export type Condition = `${'t' | 'ct'}/${Economy}/${Economy}`;
 type Histogram = Partial<Record<Condition, number>>;
-type Fields = (typeof import('../spec/facts.schema.json'))['properties'];
-type Counter = Exclude<keyof Fields, 'economy' | 'zip'>;
-export type ZipFacts = Record<keyof Fields['zip']['properties'], number>;
+// Infer literal keys once so emitted declarations need no JSON module resolution.
+function keys<T extends object>(record: T): (keyof T)[] {
+  return Object.keys(record) as (keyof T)[];
+}
+
+const counters = keys(schema.properties).filter((key) => key !== 'economy' && key !== 'zip');
+const zipCounters = keys(schema.properties.zip.properties);
+type Counter = (typeof counters)[number];
+export type ZipFacts = Record<(typeof zipCounters)[number], number>;
 export type PrismFacts = Readonly<
   {
     maps: number;
@@ -16,10 +22,12 @@ export type PrismFacts = Readonly<
 >;
 
 const conditionPattern = new RegExp(schema.properties.economy.propertyNames.pattern);
-const counters = Object.keys(schema.properties).filter(
-  (key): key is Counter => key !== 'economy' && key !== 'zip',
-);
-const zipCounters = Object.keys(schema.properties.zip.properties) as (keyof ZipFacts)[];
+
+function checkSubset(field: string, part: number | undefined, total: number | undefined) {
+  if (part !== undefined && total !== undefined && part > total) {
+    throw new RangeError(`PRISM ${field} exceeds its total`);
+  }
+}
 
 function checkCount(key: string, value: number) {
   if (
@@ -47,6 +55,24 @@ export function validate(facts: PrismFacts) {
   ) {
     throw new RangeError('Invalid map or round coverage');
   }
+  checkSubset('utility damage', (facts.heDamage ?? 0) + (facts.fireDamage ?? 0), facts.damage);
+  checkSubset('tTradedFirstDeaths', facts.tTradedFirstDeaths, facts.tTradedDeaths);
+  checkSubset('tTradedFirstDeaths', facts.tTradedFirstDeaths, facts.tFirstDeaths);
+  checkSubset('firstKillWins', facts.firstKillWins, facts.firstKills);
+  checkSubset('sniperFirstKills', facts.sniperFirstKills, facts.sniperKills);
+  checkSubset('sniperKillRounds', facts.sniperKillRounds, facts.sniperKills);
+  checkSubset('sniperMultiRounds', facts.sniperMultiRounds, facts.sniperKillRounds);
+  checkSubset('tradeKills', facts.tradeKills, facts.kills);
+  checkSubset('tradedDeaths', facts.tradedDeaths, facts.deaths);
+  checkSubset('aliveAtPlant', facts.aliveAtPlant, facts.plantRounds);
+  const attempts = [facts.clutch1, facts.clutch2, facts.clutch3, facts.clutch4, facts.clutch5];
+  if (attempts.every((count) => count !== undefined)) {
+    checkSubset(
+      'clutchWins',
+      facts.clutchWins,
+      attempts.reduce((sum, count) => sum + count, 0),
+    );
+  }
   if (facts.economy !== undefined) {
     if (Array.isArray(facts.economy) || typeof facts.economy !== 'object' || !facts.economy) {
       throw new TypeError('Invalid economy histogram');
@@ -64,7 +90,11 @@ export function validate(facts: PrismFacts) {
   }
   if (facts.zip !== undefined) {
     const z = facts.zip;
-    if (Object.keys(z).length !== zipCounters.length) throw new TypeError('Invalid ZIP fields');
+    if (
+      Object.keys(z).length !== zipCounters.length ||
+      !zipCounters.every((key) => Object.hasOwn(z, key))
+    )
+      throw new TypeError('Invalid ZIP fields');
     for (const key of zipCounters) checkCount(key, z[key]);
     if (
       !z.maps ||
