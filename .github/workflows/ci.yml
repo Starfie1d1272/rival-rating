@@ -53,8 +53,8 @@ jobs:
           cd "$tmp/consumer"
           printf '{"private":true,"type":"module"}\n' > package.json
           npm install --no-audit --no-fund --ignore-scripts "$tgz"
-          node --input-type=module -e "import assert from 'node:assert/strict'; import * as rr from '@rivalhub/rival-rating'; import w from '@rivalhub/rival-rating/weights/rr-six-accounts-v1.json' with { type: 'json' }; assert.equal(typeof rr.computeRRSixAccounts, 'function'); assert.ok(rr.hltv2BaselineWeightsV1); assert.ok(w);"
-          printf '{"compilerOptions":{"strict":true,"noEmit":true,"module":"NodeNext","moduleResolution":"NodeNext","target":"ES2022","types":[],"skipLibCheck":false},"include":["check.ts"]}\n' > tsconfig.json
+          node --input-type=module -e "import assert from 'node:assert/strict'; import * as rr from '@rivalhub/rival-rating'; import w from '@rivalhub/rival-rating/weights/rr-six-accounts-v1.json' with { type: 'json' }; assert.equal(typeof rr.computeRRSixAccounts, 'function'); assert.equal(rr.rrSixAccountWeightsV1, w); assert.ok(rr.hltv2BaselineWeightsV1);"
+          printf '{"compilerOptions":{"strict":true,"noEmit":true,"module":"NodeNext","moduleResolution":"NodeNext","resolveJsonModule":false,"target":"ES2022","types":[],"skipLibCheck":false},"include":["check.ts"]}\n' > tsconfig.json
           cat > check.ts <<'EOF'
           import { computeRRSixAccounts, hltv2BaselineWeightsV1, type RRSignals } from '@rivalhub/rival-rating';
           export type _Check = [RRSignals];
