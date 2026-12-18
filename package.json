@@ -4,11 +4,20 @@
   "license": "MIT",
   "description": "RR (Rival Rating) scalar engine + PRISM eight-dimension radar",
   "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./weights/*": "./src/weights/*"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./weights/*": "./dist/weights/*"
   },
   "scripts": {
+    "build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish",
@@ -29,8 +38,7 @@
     "vitest": "^5.1.2"
   },
   "files": [
-    "src",
-    "!src/**/*.test.ts",
+    "dist",
     "CHANGELOG.md"
   ],
   "publishConfig": {
