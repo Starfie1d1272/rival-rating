@@ -1,5 +1,11 @@
 # @rivalhub/rival-rating
 
+## 0.3.1
+
+### Patch Changes
+
+- 发布标准编译 ESM 与 `.d.ts` 产物（`dist/index.{js,d.ts}` 与 `dist/weights/*.json`），移除源码入口；`src/index.ts` 默认权重改为具名 `const` 导出以消除根 `.d.ts` 对 `.json` 的引用，兼容显式 `resolveJsonModule: false` 的严格消费者。无公式或权重变更。
+
 ## 0.3.0
 
 ### Minor Changes

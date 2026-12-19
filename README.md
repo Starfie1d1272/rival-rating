@@ -3,7 +3,7 @@
 > [`@rivalhub/rival-rating`](./package.json) 提供 RR 六账户评分和原八维画像。独立包 [`@rivalhub/prism`](packages/prism/README.md) 提供 PRISM 2.0 七维画像。
 > 一个无框架依赖、无副作用的 CS2 选手评分计算库。
 
-[![version](https://img.shields.io/badge/version-0.3.0-orange)](./package.json)
+[![version](https://img.shields.io/badge/version-0.3.1-orange)](./package.json)
 [![status](https://img.shields.io/badge/weights-prior-yellow)](./docs/rr.md#六账户与先验权重)
 
 ## 这是什么
