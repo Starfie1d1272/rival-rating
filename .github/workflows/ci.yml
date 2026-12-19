@@ -40,9 +40,34 @@ jobs:
 
       - run: pnpm typecheck
 
+      - run: pnpm build
+
+      - name: Smoke packed npm consumer (ESM + strict NodeNext .d.ts)
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          pnpm pack --pack-destination "$tmp"
+          tgz="$(ls "$tmp"/*.tgz)"
+          mkdir -p "$tmp/consumer"
+          cd "$tmp/consumer"
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --no-audit --no-fund --ignore-scripts "$tgz"
+          node --input-type=module -e "import assert from 'node:assert/strict'; import * as rr from '@rivalhub/rival-rating'; import w from '@rivalhub/rival-rating/weights/rr-six-accounts-v1.json' with { type: 'json' }; assert.equal(typeof rr.computeRRSixAccounts, 'function'); assert.equal(rr.rrSixAccountWeightsV1, w); assert.ok(rr.hltv2BaselineWeightsV1);"
+          printf '{"compilerOptions":{"strict":true,"noEmit":true,"module":"NodeNext","moduleResolution":"NodeNext","resolveJsonModule":false,"target":"ES2022","types":[],"skipLibCheck":false},"include":["check.ts"]}\n' > tsconfig.json
+          cat > check.ts <<'EOF'
+          import { computeRRSixAccounts, hltv2BaselineWeightsV1, type RRSignals } from '@rivalhub/rival-rating';
+          export type _Check = [RRSignals];
+          export { computeRRSixAccounts, hltv2BaselineWeightsV1 };
+          EOF
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsc" -p tsconfig.json
+
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
       - name: Test on Node 24
         run: node node_modules/vitest/vitest.mjs run
+
+      - name: Smoke compiled ESM on Node 24
+        run: node --input-type=module -e "import assert from 'node:assert/strict'; import * as rr from './dist/index.js'; assert.equal(typeof rr.computeRRSixAccounts, 'function'); assert.ok(rr.hltv2BaselineWeightsV1);"

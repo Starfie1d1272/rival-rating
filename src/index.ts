@@ -66,12 +66,19 @@ export { zScoreAll, coldStartShrink, zToPercentile, normalCDF } from './prism/zs
 export { extractAxisScore } from './prism/extract.js';
 
 // ─── 默认权重 ─────────────────────────────────────────────────────────────
-// 直接命名导出 JSON,消费方按需断言类型：
+// 先导入再以具名 const 导出,让生成的 .d.ts 内联结构类型而非引用 .json,
+// 避免显式关闭 resolveJsonModule 的严格消费方报 TS2732;同时保留 /weights/* 出口。
+// 消费方按需断言类型：
 //   import { hltv2BaselineWeightsV1 } from "@rivalhub/rival-rating";
 //   const weights = hltv2BaselineWeightsV1 as unknown as RRWeights;
 // JSON 内含 `_comment`/`_desc` 等注释字段,故保持裸导出由调用方断言,
 // 不在此处强标 RRWeights/PrismWeights（避免 anchor.mode 等 union 收窄摩擦）。
-export { default as hltv2BaselineWeightsV1 } from './weights/hltv-2-baseline-v1.json' with { type: 'json' };
-export { default as rrSixAccountWeightsV1 } from './weights/rr-six-accounts-v1.json' with { type: 'json' };
-export { default as rrSixAccountProBaselineV0 } from './weights/rr-six-account-pro-baseline-v0.json' with { type: 'json' };
-export { default as prismWeightsV1 } from './weights/prism-v1.json' with { type: 'json' };
+import hltv2BaselineWeightsV1Json from './weights/hltv-2-baseline-v1.json' with { type: 'json' };
+import rrSixAccountWeightsV1Json from './weights/rr-six-accounts-v1.json' with { type: 'json' };
+import rrSixAccountProBaselineV0Json from './weights/rr-six-account-pro-baseline-v0.json' with { type: 'json' };
+import prismWeightsV1Json from './weights/prism-v1.json' with { type: 'json' };
+
+export const hltv2BaselineWeightsV1 = hltv2BaselineWeightsV1Json;
+export const rrSixAccountWeightsV1 = rrSixAccountWeightsV1Json;
+export const rrSixAccountProBaselineV0 = rrSixAccountProBaselineV0Json;
+export const prismWeightsV1 = prismWeightsV1Json;
